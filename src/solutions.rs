@@ -3,7 +3,7 @@ use std::{fs, io::Error};
 pub fn first_day() -> Result<String, Error> {
     let input = fs::read_to_string("Inputs/day1.txt")?;
 
-    let mut counts = [0u32; 1963];
+    let mut counts = [0i16; 1963];
     for id in input.split_whitespace().filter_map(|i| i.parse::<usize>().ok()) {
         counts[id] += 1;
     }
