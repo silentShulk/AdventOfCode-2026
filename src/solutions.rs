@@ -24,3 +24,26 @@ pub fn first_day() -> Result<String, Error> {
     let answer = (top3[0].0 as u32) * (top3[1].0 as u32) * (top3[2].0 as u32);
     Ok(answer.to_string())
 }
+
+pub fn second_day() -> Result<String, Error> {
+    let input = fs::read_to_string("Inputs/day2.txt")?;
+
+    const SEQUENCE: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
+    
+    let mut steps = 0;
+    let mut current_pos = 0;
+
+    for instruction in input.trim().chars() {
+        let target_pos = SEQUENCE.iter().position(|&p| p == instruction).unwrap();
+        
+        steps += if target_pos <= current_pos {
+            6 - current_pos + target_pos
+        } else {
+            target_pos - current_pos
+        };
+
+        current_pos = target_pos;
+    }
+
+    Ok(steps.to_string())
+}
