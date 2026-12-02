@@ -3,7 +3,8 @@ use clap::Parser;
 pub mod solutions;
 
 use solutions::{
-    first_day
+    first_day,
+    second_day_1, second_day_2
 };
 
 
@@ -15,6 +16,9 @@ struct Args {
 
     #[arg(short='d', long="day")]
     day: usize,
+
+    #[arg(short='p', long="part", default_value_t=1)]
+    part: usize
 }
 
 #[derive(Debug)]
@@ -35,9 +39,15 @@ fn main() {
         }
     }
     else {
-        match args.day {
-            1_usize => println!("{:?}", first_day().map_err(|err| err.to_string()).unwrap()),
-            _ => println!("Invalid day")
-        }
+        let result = match args.day {
+            1_usize => first_day().unwrap(),
+            2_usize => {
+                if args.part == 1 { second_day_1().unwrap() }
+                else { second_day_2().unwrap() }
+            },
+            _ => String::from("Invalid day")
+        };
+
+        println!("{}", result)
     }
 }

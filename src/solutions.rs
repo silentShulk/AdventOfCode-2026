@@ -25,7 +25,7 @@ pub fn first_day() -> Result<String, Error> {
     Ok(answer.to_string())
 }
 
-pub fn second_day() -> Result<String, Error> {
+pub fn second_day_1() -> Result<String, Error> {
     let input = fs::read_to_string("Inputs/day2.txt")?;
 
     const SEQUENCE: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
@@ -46,4 +46,7 @@ pub fn second_day() -> Result<String, Error> {
     }
 
     Ok(steps.to_string())
+}
+pub fn second_day_2() -> Result<String, Error> {
+    Ok(String::new())
 }
