@@ -1,13 +1,12 @@
 use clap::Parser;
 
 pub mod solutions;
-
 use solutions::{
-    first_day_1, first_day_2,
-    second_day_1, second_day_2,
-    third_day,
+    first_day::{first_day_1, first_day_2},
+    second_day::{second_day_1, second_day_2},
+    third_day::{third_day_1},
+    fourth_day::{fourth_day_1},
 };
-
 
 
 #[derive(Parser, Debug)]
@@ -49,7 +48,7 @@ fn main() {
                 if args.part == 1 { second_day_1().unwrap() }
                 else { second_day_2().unwrap() }
             },
-            3_usize => third_day().unwrap(),
+            3_usize => third_day_1().unwrap(),
             _ => String::from("Invalid day")
         };
 
