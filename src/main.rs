@@ -4,7 +4,7 @@ pub mod solutions;
 use solutions::{
     first_day::{first_day_1, first_day_2},
     second_day::{second_day_1, second_day_2},
-    third_day::{third_day_1},
+    third_day::{third_day_1, third_day_2},
     fourth_day::{fourth_day_1},
 };
 
@@ -48,7 +48,10 @@ fn main() {
                 if args.part == 1 { second_day_1().unwrap() }
                 else { second_day_2().unwrap() }
             },
-            3_usize => third_day_1().unwrap(),
+            3_usize => {
+                if args.part == 1 { third_day_1().unwrap() }
+                else { third_day_2().unwrap() }
+            },
             _ => String::from("Invalid day")
         };
 

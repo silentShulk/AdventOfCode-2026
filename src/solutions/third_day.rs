@@ -1,55 +1,66 @@
-use std::{fs, io::Error};
+use std::io::Error;
+
+const SIZE: usize = 141;
+const TREES: usize = 1632;
+
+const INPUT: &str = include_str!("../../Inputs/day3.txt");
 
 pub fn third_day_1() -> Result<String, Error> {
-    let input = fs::read_to_string("Inputs/day3.txt")?;
+    let mut grid = [[false; SIZE]; SIZE];
 
-    let mut row = 0;
-    let mut col = 1;
-    let mut current_row_len = 0;
-    
-    for c in input.chars() {
-        if c == '\n' {
-            col += 1;
-            if row == 0 {
-                row = current_row_len;
-            }
-            current_row_len = 0;
-        } else {
-            current_row_len += 1;
-        }
-    }
-    if current_row_len > 0 && row == 0 {
-        row = current_row_len;
-    }
-
-    let mut grid: Vec<Vec<u8>> = vec![vec![0; row as usize]; col as usize];
-
-    let mut x = 0;
-    let mut y = 0;
-    for c in input.chars() {
-        if c == '\n' {
-            y += 1;
-            x = 0;
-        } else {
-            grid[y as usize][x as usize] = (c == '#') as u8;
-            x += 1;
+    for (y, line) in INPUT.lines().enumerate() {
+        for (x, b) in line.bytes().enumerate() {
+            grid[y][x] = b == b'#';
         }
     }
 
-    let mut res = 0;
-    let maxs = (row.min(col) - 1) as usize;
-    for s in (1..=maxs).rev() {
-        for r in 0..(col as usize - s) {
-            for c in 0..(row as usize - s) {
-                if grid[r][c] != 0 
-                    && grid[r][c + s] != 0 
-                    && grid[r + s][c] != 0 
-                    && grid[r + s][c + s] != 0 {
-                    res += 1;
+    let mut count = 0;
+    for s in 1..SIZE {
+        for r in 0..SIZE - s {
+            for c in 0..SIZE - s {
+                if grid[r][c] && grid[r][c + s] && grid[r + s][c] && grid[r + s][c + s] {
+                    count += 1;
                 }
             }
         }
     }
 
-    Ok(res.to_string())
+    Ok(count.to_string())
+}
+
+pub fn third_day_2() -> Result<String, Error> {
+    let mut grid = [[false; SIZE]; SIZE];
+    let mut trees = [(0i32, 0i32); TREES];
+    let mut len = 0;
+
+    for (y, line) in INPUT.lines().enumerate() {
+        for (x, b) in line.bytes().enumerate() {
+            if b == b'#' {
+                grid[y][x] = true;
+                trees[len] = (x as i32, y as i32);
+                len += 1;
+            }
+        }
+    }
+
+    let is_tree = |x: i32, y: i32| {
+        x >= 0 && y >= 0 && (x as usize) < SIZE && (y as usize) < SIZE
+            && grid[y as usize][x as usize]
+    };
+
+    let mut count = 0;
+    let trees = &trees[..len];
+
+    for (i, &(x1, y1)) in trees.iter().enumerate() {
+        for &(x2, y2) in &trees[i + 1..] {
+            let (dx, dy) = (x2 - x1, y2 - y1);
+            for (px, py) in [(-dy, dx), (dy, -dx)] {
+                if is_tree(x1 + px, y1 + py) && is_tree(x2 + px, y2 + py) {
+                    count += 1;
+                }
+            }
+        }
+    }
+
+    Ok((count / 4).to_string())
 }
