@@ -114,3 +114,17 @@ pub fn second_day_2() -> Result<String, Error> {
 
     Ok(steps.to_string())
 }
+
+// pub fn third_day() -> Result<String, Error> {
+//     let input = fs::read_to_string("Input/day3.txt")?;
+
+    
+
+//     Ok(String::new())
+// }
+
+pub fn fourth_day() -> Result<String, Error> {
+    let input = fs::read_to_string("Inputs/day4.txt")?;
+    
+    Ok(String::new())
+}
