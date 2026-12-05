@@ -6,6 +6,7 @@ use solutions::{
     second_day::{second_day_1, second_day_2},
     third_day::{third_day_1, third_day_2},
     fourth_day::{fourth_day_1},
+    fifth_day::{fifth_day_1},
 };
 
 
@@ -49,6 +50,46 @@ fn main() {
                 else { second_day_2().unwrap() }
             },
             3_usize => {
+                if args.part == 1 { third_day_1().unwrap() }
+                else { third_day_2().unwrap() }
+            },
+            4_usize => {
+                if args.part == 1 { fourth_day_1().unwrap() }
+                else { third_day_2().unwrap() }
+            },
+            5_usize => {
+                if args.part == 1 { fifth_day_1().unwrap() }
+                else { third_day_2().unwrap() }
+            },
+            6_usize => {
+                if args.part == 1 { third_day_1().unwrap() }
+                else { third_day_2().unwrap() }
+            },
+            7_usize => {
+                if args.part == 1 { third_day_1().unwrap() }
+                else { third_day_2().unwrap() }
+            },
+            8_usize => {
+                if args.part == 1 { third_day_1().unwrap() }
+                else { third_day_2().unwrap() }
+            },
+            9_usize => {
+                if args.part == 1 { third_day_1().unwrap() }
+                else { third_day_2().unwrap() }
+            },
+            10_usize => {
+                if args.part == 1 { third_day_1().unwrap() }
+                else { third_day_2().unwrap() }
+            },
+            11_usize => {
+                if args.part == 1 { third_day_1().unwrap() }
+                else { third_day_2().unwrap() }
+            },
+            12_usize => {
+                if args.part == 1 { third_day_1().unwrap() }
+                else { third_day_2().unwrap() }
+            },
+            13_usize => {
                 if args.part == 1 { third_day_1().unwrap() }
                 else { third_day_2().unwrap() }
             },
