@@ -7,13 +7,25 @@ pub fn fourth_day_1() -> Result<String, Error> {
     let mut instructions = 0;
 
     for barcode in input {
-        if barcode.chars().filter(|c| *c != '?').count() == 1 {
-            instructions += 1;
-            continue;
-        }
-        else if barcode.chars().all(|c| c == '?') {
-            instructions += 1;
-            continue;
+        let chars = barcode
+            .chars()
+            .enumerate()
+            .filter(|&(_, c)| c != '?');
+    
+        let consecutive = chars
+            .clone()
+            .map(|(i, _)| i)
+            .is_sorted_by(|a, b| a + 1 == *b);
+
+        // If the chars are consecutive
+        if consecutive {
+            instructions += chars.count();
+        // If all the chars are the same
+        } else {
+            let mut rest = chars.map(|(_, c)| c);
+            if rest.next().is_none_or(|first| rest.all(|c| c == first)) {
+                instructions += 1;
+            }
         }
 
         
